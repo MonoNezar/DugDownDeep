@@ -2,7 +2,7 @@
 
 
 
-# DugDownDeep V0.3
+# DugDownDeep V0.4
 
 A 2D platformer that was made on Godot where you the player is stuck deep underground and trying to get up to the surface by beating the challenge of each platformer level and collecting gold while evading enemies.
 
@@ -10,6 +10,13 @@ A 2D platformer that was made on Godot where you the player is stuck deep underg
 * You can control the player by using AWD or arrows and space to move left and right and jump.
 * Jump on platforms and evade rock enemies and collect gold as you travel from level to level
 * More moving mechanisms are planned for future updates in the upcoming weeks
+---
+ ## V0.4 
+
+Added new levels and more platformer mechanics with new levels and a new sidescroller level 
+ fixed a few bugs and added a level selection menu to the start screen.
+ week 5 demo link: http://mono-nezar.itch.io/dugdowndeep-week-5-version
+ 
 ---
 ## V0.3 is out here !!!
 * added more levels
