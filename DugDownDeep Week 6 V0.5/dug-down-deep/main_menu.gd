@@ -19,7 +19,7 @@ func _on_Quit_pressed() -> void:
 
 
 func _on_level_1_button_pressed() -> void:
-	Variables.level = 20
+	Variables.level = 1
 	get_tree().change_scene_to_file("res://Scenes/main.tscn")
 
 
@@ -81,3 +81,18 @@ func _on_level_15_pressed() -> void:
 	Variables.level = 15
 	get_tree().change_scene_to_file("res://Scenes/main.tscn")
 	print("Level 15 isn't done yet")
+
+
+func _on_level_16_pressed() -> void:
+	Variables.level = 16
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+
+
+func _on_level_17_pressed() -> void:
+	Variables.level = 17
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+
+
+func _on_level_18_pressed() -> void:
+	Variables.level = 18
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")

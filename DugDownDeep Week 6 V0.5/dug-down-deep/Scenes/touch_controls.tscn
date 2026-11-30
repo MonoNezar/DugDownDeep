@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dprjq3mkla5d" path="res://Assets/Sprites/Controls/Controls2.png" id="1_s3nib"]
 [ext_resource type="Texture2D" uid="uid://cubopneaqd7n1" path="res://Assets/Sprites/Controls/Controls1.png" id="2_qpyqi"]
 [ext_resource type="Texture2D" uid="uid://hkrjtjdd26f4" path="res://Assets/Sprites/Controls/Controls3.png" id="3_d52cv"]
+[ext_resource type="Texture2D" uid="uid://rwjx0vfmlu72" path="res://icon.svg" id="4_qpyqi"]
 
 [node name="Touch Controls" type="CanvasLayer" unique_id=1045931138]
 
@@ -26,3 +27,10 @@ position = Vector2(1150, 550)
 scale = Vector2(3, 3)
 texture_normal = ExtResource("3_d52cv")
 action = "Jump"
+
+[node name="Jump2" type="TouchScreenButton" parent="." unique_id=1965382062]
+texture_filter = 1
+position = Vector2(1012.99994, 422.99997)
+scale = Vector2(0.6249995, 0.6249995)
+texture_normal = ExtResource("4_qpyqi")
+action = "Attack"

@@ -218,3 +218,4 @@ target_position = Vector2(15, 0)
 target_position = Vector2(-13, 0)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]

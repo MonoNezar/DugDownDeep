@@ -70,6 +70,10 @@ func _setup_level(level_root: Node) -> void:
 	if enemies:
 		for enemy in enemies.get_children():
 			enemy.player_died.connect(_on_player_died)
+	var kill_blocks = level_root.get_node_or_null("Kill Blocks")
+	if kill_blocks:
+		for kill_block in kill_blocks.get_children():
+			kill_block.player_died.connect(_on_player_died)
 
 
 
