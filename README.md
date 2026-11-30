@@ -1,13 +1,23 @@
 <br>![Game Logo](<Game logo design.png>)
 
+A 2D platformer that was made on Godot where you the player is stuck deep underground and trying to get up to the surface by beating the challenge of each platformer level and collecting gold while evading enemies.
+
+---
+# DugDownDeep V0.5
+* Made the pickaxe functioning
+* added a new level
+* added a spike that kills the player
+* made it so you can attack enemies by pressing E
 
 
+---
 # DugDownDeep V0.4
 
-A 2D platformer that was made on Godot where you the player is stuck deep underground and trying to get up to the surface by beating the challenge of each platformer level and collecting gold while evading enemies.
+
 
 ## How to Play
 * You can control the player by using AWD or arrows and space to move left and right and jump.
+* You can attack enemies by pressing E or the attack button
 * Jump on platforms and evade rock enemies and collect gold as you travel from level to level
 * More moving mechanisms are planned for future updates in the upcoming weeks
 ---
