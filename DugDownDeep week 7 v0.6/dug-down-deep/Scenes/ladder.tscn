@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://mh3djkbtnhjs"]
+
+[ext_resource type="Texture2D" uid="uid://dcm50m7udt7nd" path="res://Assets/Sprites/TileMap/Ladder.png" id="1_75hc7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsvro"]
+size = Vector2(32, 96)
+
+[node name="Ladder" type="Area2D" unique_id=1989753172]
+scale = Vector2(3, 3)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1988259619]
+texture_filter = 1
+texture = ExtResource("1_75hc7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=873352747]
+shape = SubResource("RectangleShape2D_xsvro")
