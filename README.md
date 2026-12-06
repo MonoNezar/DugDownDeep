@@ -2,8 +2,22 @@
 
 A 2D platformer that was made on Godot where you the player is stuck deep underground and trying to get up to the surface by beating the challenge of each platformer level and collecting gold while evading enemies.
 
+
 ---
-# DugDownDeep V0.5
+# DugDownDeep V0.6
+week 7 update is here
+here's what's new:
+* Added ladders where the player can climb them with a new animation
+* Added a new enemy a flying bat with its art and animation
+* The pickaxe can now only be unlocked after touching the pickaxe in level 10
+* You can now run by holding SHIFT
+* Added a new level where you can test the new functions in the game
+week 7 demo link: 
+
+
+
+---
+## DugDownDeep V0.5
 * Made the pickaxe functioning
 * added a new level
 * added a spike that kills the player
@@ -11,7 +25,7 @@ A 2D platformer that was made on Godot where you the player is stuck deep underg
 
 
 ---
-# DugDownDeep V0.4
+## DugDownDeep V0.4
 
 
 
@@ -19,7 +33,7 @@ A 2D platformer that was made on Godot where you the player is stuck deep underg
 * You can control the player by using AWD or arrows and space to move left and right and jump.
 * You can attack enemies by pressing E or the attack button
 * Jump on platforms and evade rock enemies and collect gold as you travel from level to level
-* More moving mechanisms are planned for future updates in the upcoming weeks
+* You can run by holding SHIFT
 ---
  ## V0.4 
 
@@ -51,7 +65,7 @@ Added new levels and more platformer mechanics with new levels and a new sidescr
 ## Where to play
 You can access the game by running it on browser on itch.io on this demo link: [Demo Link](https://mono-nezar.itch.io/dugdowndeep)
 
-Screenshot of the game: <img width="1293" height="720" alt="image" src="https://github.com/user-attachments/assets/a49ae75e-4039-4014-897b-d3724d44fd71" />
+Screenshot of the game: ![alt text](image-2.png)
 
 
 ---
