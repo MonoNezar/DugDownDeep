@@ -44,7 +44,8 @@ func _load_level(level_number: int, first_load: bool, reset_score: bool) -> void
 	if reset_score:
 		score = 0
 		score_label.text = "SCORE: 0"
-	
+	if Variables.level > 10:
+		Variables.unlock_pickaxe = true
 	if current_level:
 		current_level.queue_free()
 		

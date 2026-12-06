@@ -6,8 +6,8 @@ extends CharacterBody2D
 @onready var enemies: Node2D = $"../Enemies"
 @onready var ladders: Node2D = $"../Ladders"
 
-const CLIMB_SPEED := 150.0
-const SPEED = 300.0
+var CLIMB_SPEED := 150.0
+var SPEED = 300.0
 const JUMP_VELOCITY = -900.0
 const LADDER_JUMP_COOLDOWN := 0.15
 var alive = true
@@ -64,7 +64,8 @@ func _physics_process(delta: float) -> void:
 				move_and_slide()
 			return
 		
-		
+	
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		animated_sprite_2d.animation ="Jump"
@@ -81,7 +82,12 @@ func _physics_process(delta: float) -> void:
 	if can_move:
 		# Handle jump.
 
-			
+			if Input.is_action_pressed("Run"):
+				SPEED = 500
+				CLIMB_SPEED = 250
+			elif Input.is_action_just_released("Run"):
+				SPEED = 300
+				CLIMB_SPEED = 150
 			if Input.is_action_just_pressed("Jump") and is_on_floor():
 				velocity.y = JUMP_VELOCITY
 
@@ -120,7 +126,7 @@ func climb() ->void:
 			print("not climbing")
 
 func attack():
-	if !alive:
+	if !alive or !Variables.unlock_pickaxe:
 		return
 	var overlapping_objects = $Pickaxe.get_overlapping_areas()
 	for area in overlapping_objects:

@@ -12,7 +12,7 @@ here's what's new:
 * The pickaxe can now only be unlocked after touching the pickaxe in level 10
 * You can now run by holding SHIFT
 * Added a new level where you can test the new functions in the game
-week 7 demo link: 
+week 7 demo link: https://mono-nezar.itch.io/dugdowndeep
 
 
 

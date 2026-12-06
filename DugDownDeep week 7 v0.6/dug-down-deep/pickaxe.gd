@@ -1,7 +1,4 @@
 extends Node2D
-var collected
-signal player_pickaxe
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass 
@@ -13,5 +10,5 @@ func _process(_delta: float) -> void:
 
 func _on_pickaxe_entered(body: Node2D) -> void:
 	if body.name == "Player" and body.alive :
-		emit_signal("player_pickaxe", body)
+		Variables.unlock_pickaxe = true
 		print("Player got the pick fr")
