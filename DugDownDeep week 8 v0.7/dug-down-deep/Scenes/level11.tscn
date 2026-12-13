@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bsiyrkjh62u5v" path="res://Assets/Sprites/TileMap/Tilemap.png" id="2_sqymi"]
 [ext_resource type="PackedScene" uid="uid://dcx03getgkg0k" path="res://Scenes/Player.tscn" id="3_nk501"]
 [ext_resource type="PackedScene" uid="uid://drpd3gu0heip2" path="res://Scenes/torch.tscn" id="3_pos1w"]
+[ext_resource type="PackedScene" uid="uid://mh3djkbtnhjs" path="res://Scenes/ladder.tscn" id="5_wb35n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3wu4a"]
 texture = ExtResource("2_sqymi")
@@ -304,6 +305,11 @@ sources/0 = SubResource("TileSetAtlasSource_dnlsn")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsvro"]
 size = Vector2(39, 166)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pos1w"]
+size = Vector2(20, 146)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqymi"]
+
 [node name="Level" type="Node2D" unique_id=440429095]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1396514096]
@@ -334,13 +340,21 @@ blend_mode = 2
 [node name="Light Sources" type="Node2D" parent="." unique_id=829866027]
 
 [node name="Torch5" parent="Light Sources" unique_id=699532172 instance=ExtResource("3_pos1w")]
-position = Vector2(1178, 457)
+position = Vector2(1090, 104)
 
 [node name="Torch6" parent="Light Sources" unique_id=127078171 instance=ExtResource("3_pos1w")]
 position = Vector2(808, 457)
 
+[node name="Ladders" type="Node2D" parent="." unique_id=1293839319]
+
+[node name="Ladder" parent="Ladders" unique_id=1989753172 instance=ExtResource("5_wb35n")]
+position = Vector2(1201, 512)
+
+[node name="Ladder2" parent="Ladders" unique_id=1479997235 instance=ExtResource("5_wb35n")]
+position = Vector2(1201, 237)
+
 [node name="Player" parent="." unique_id=145208323 instance=ExtResource("3_nk501")]
-position = Vector2(60, 95)
+position = Vector2(94, 97)
 
 [node name="Exit" type="Area2D" parent="." unique_id=168881604]
 position = Vector2(1221, 575)
@@ -351,3 +365,17 @@ position = Vector2(95.5, 33)
 shape = SubResource("RectangleShape2D_xsvro")
 
 [node name="Moving Platforms" type="Node" parent="." unique_id=472979747]
+
+[node name="Enterance" type="Area2D" parent="." unique_id=416955042]
+position = Vector2(-8, 140)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enterance" unique_id=773332125]
+position = Vector2(5, -39)
+shape = SubResource("RectangleShape2D_pos1w")
+
+[node name="Spawn point indicator" type="Area2D" parent="." unique_id=1071535735]
+position = Vector2(1287, 642)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn point indicator" unique_id=1802986103]
+shape = SubResource("RectangleShape2D_sqymi")

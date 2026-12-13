@@ -305,6 +305,11 @@ sources/0 = SubResource("TileSetAtlasSource_2kgjy")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsvro"]
 size = Vector2(39, 166)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kgjy"]
+size = Vector2(20, 146)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yo0jo"]
+
 [node name="Level" type="Node2D" unique_id=440429095]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1396514096]
@@ -350,7 +355,7 @@ position = Vector2(149, 614)
 position = Vector2(1193, 120)
 
 [node name="Player" parent="." unique_id=145208323 instance=ExtResource("3_sr0ya")]
-position = Vector2(60, 95)
+position = Vector2(96, 124)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=550909213]
 
@@ -374,3 +379,17 @@ position = Vector2(95.5, 33)
 shape = SubResource("RectangleShape2D_xsvro")
 
 [node name="Moving Platforms" type="Node" parent="." unique_id=472979747]
+
+[node name="Enterance" type="Area2D" parent="." unique_id=1140614330]
+position = Vector2(-21, 164)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enterance" unique_id=2026655895]
+position = Vector2(5, -39)
+shape = SubResource("RectangleShape2D_2kgjy")
+
+[node name="Spawn point indicator" type="Area2D" parent="." unique_id=837954944]
+position = Vector2(1287, 179)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn point indicator" unique_id=1666422941]
+shape = SubResource("RectangleShape2D_yo0jo")

@@ -448,16 +448,19 @@ autoplay = "Idle"
 frame_progress = 0.9582697
 
 [node name="Right Hit box" type="CollisionShape2D" parent="Pickaxe" unique_id=1137173572]
+visible = false
 position = Vector2(47.02019, 18.18182)
 scale = Vector2(2, 0.99999976)
 shape = SubResource("RectangleShape2D_xsvro")
 
 [node name="Left Hit box" type="CollisionShape2D" parent="Pickaxe" unique_id=1882088725]
+visible = false
 position = Vector2(-47.47475, 18.181816)
 scale = Vector2(2, 0.99999976)
 shape = SubResource("RectangleShape2D_xsvro")
 
 [node name="Up hit box" type="CollisionShape2D" parent="Pickaxe" unique_id=97668840]
+visible = false
 position = Vector2(-1.5151546, -48.484848)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_f811i")

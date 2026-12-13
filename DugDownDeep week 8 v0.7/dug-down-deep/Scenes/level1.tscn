@@ -374,6 +374,8 @@ sources/0 = SubResource("TileSetAtlasSource_4iphx")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsvro"]
 size = Vector2(20, 146)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f811i"]
+
 [node name="Level" type="Node2D" unique_id=440429095]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1396514096]
@@ -446,3 +448,9 @@ shape = SubResource("RectangleShape2D_xsvro")
 color = Color(0.7019608, 0.61960787, 0.85882354, 1)
 energy = 1.9
 blend_mode = 2
+
+[node name="Spawn point indicator" type="Area2D" parent="." unique_id=773524710]
+position = Vector2(1289, 159)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn point indicator" unique_id=915542404]
+shape = SubResource("RectangleShape2D_f811i")

@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var left_hit_box: CollisionShape2D = $"Pickaxe/Left Hit box"
 @onready var up_hit_box: CollisionShape2D = $"Pickaxe/Up hit box"
 @onready var exit: Area2D = $"../Exit"
+@onready var spawn_point_indicator: Area2D = $"../Spawn point indicator"
 
 var CLIMB_SPEED := 150.0
 var SPEED = 300.0
@@ -32,8 +33,8 @@ func _get_enemies_container()-> Node2D:
 
 func _ready() -> void:
 	if Variables.player_re_entered:
-		position.x = exit.position.x - 100
-		position.y = exit.position.y
+		position.x = spawn_point_indicator.position.x - 100
+		position.y = spawn_point_indicator.position.y
 		print("Level Re entered")
 
 		

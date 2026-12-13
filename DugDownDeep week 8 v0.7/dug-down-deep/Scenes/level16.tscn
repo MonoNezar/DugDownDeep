@@ -198,6 +198,11 @@ pattern_0 = SubResource("TileMapPattern_uhjrb")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsvro"]
 size = Vector2(39, 166)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvl7v"]
+size = Vector2(20, 146)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwstd"]
+
 [node name="Level" type="Node2D" unique_id=440429095]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1396514096]
@@ -238,7 +243,7 @@ position = Vector2(644, 180)
 position = Vector2(210, 457)
 
 [node name="Player" parent="." unique_id=145208323 instance=ExtResource("3_52h3m")]
-position = Vector2(51, 63)
+position = Vector2(82, 96)
 
 [node name="Exit" type="Area2D" parent="." unique_id=168881604]
 position = Vector2(1245, 124)
@@ -255,9 +260,6 @@ shape = SubResource("RectangleShape2D_xsvro")
 [node name="TrapDoorA" parent="TrapDoors" unique_id=1566927656 instance=ExtResource("5_cvl7v")]
 position = Vector2(294, 271)
 
-[node name="TrapDoorB" parent="TrapDoors" unique_id=1082848438 instance=ExtResource("6_mwstd")]
-position = Vector2(193, 231)
-
 [node name="TrapDoorA3" parent="TrapDoors" unique_id=1944304729 instance=ExtResource("5_cvl7v")]
 position = Vector2(737, 271)
 
@@ -273,11 +275,6 @@ position = Vector2(1127, 271)
 [node name="TrapDoorB4" parent="TrapDoors" unique_id=502022245 instance=ExtResource("6_mwstd")]
 position = Vector2(1025, 231)
 
-[node name="Kill Blocks" type="Node2D" parent="." unique_id=1492958455]
-
-[node name="Kill Block" parent="Kill Blocks" unique_id=1074583451 instance=ExtResource("8_cvl7v")]
-position = Vector2(1022, 629)
-
 [node name="Enemies" type="Node2D" parent="." unique_id=1141092469]
 
 [node name="Rock enemy" parent="Enemies" unique_id=137162570 instance=ExtResource("7_2wvkn")]
@@ -285,3 +282,22 @@ position = Vector2(1190, 635)
 
 [node name="Rock enemy2" parent="Enemies" unique_id=1128330622 instance=ExtResource("7_2wvkn")]
 position = Vector2(612, 635)
+
+[node name="Kill Blocks" type="Node2D" parent="." unique_id=1492958455]
+
+[node name="Kill Block" parent="Kill Blocks" unique_id=1074583451 instance=ExtResource("8_cvl7v")]
+position = Vector2(1022, 629)
+
+[node name="Enterance" type="Area2D" parent="." unique_id=780599468]
+position = Vector2(-8, 109)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enterance" unique_id=765550193]
+position = Vector2(5, -39)
+shape = SubResource("RectangleShape2D_cvl7v")
+
+[node name="Spawn point indicator" type="Area2D" parent="." unique_id=1714505460]
+position = Vector2(1339, 196)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn point indicator" unique_id=2133150543]
+shape = SubResource("RectangleShape2D_mwstd")
