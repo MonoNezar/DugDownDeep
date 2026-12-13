@@ -96,3 +96,8 @@ func _on_level_17_pressed() -> void:
 func _on_level_18_pressed() -> void:
 	Variables.level = 18
 	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+
+
+func _on_level_19_pressed() -> void:
+	Variables.level = 19
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")

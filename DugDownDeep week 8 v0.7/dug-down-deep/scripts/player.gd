@@ -3,7 +3,6 @@ extends CharacterBody2D
 @onready var pickaxe_sprite: AnimatedSprite2D = $Pickaxe/PickaxeSprite
 @export var attacking = false
 @onready var attack_timer: Timer = $Pickaxe/AttackTimer
-@onready var ladders: Node2D = get_tree().current_scene.find_child("Ladders", true, false)
 @onready var right_hit_box: CollisionShape2D = $"Pickaxe/Right Hit box"
 @onready var left_hit_box: CollisionShape2D = $"Pickaxe/Left Hit box"
 @onready var up_hit_box: CollisionShape2D = $"Pickaxe/Up hit box"
@@ -19,7 +18,12 @@ var can_move = true
 var climbing = false
 var ladder_jump_timer := 0.0
 
-
+func _get_ladders_container()-> Node2D:
+	var root := get_tree().current_scene
+	if root == null:
+		return null
+	var found := root.find_child("Ladders",true, false)
+	return found as Node2D
 
 func _get_enemies_container()-> Node2D:
 	var root := get_tree().current_scene
@@ -143,10 +147,14 @@ func die() -> void:
 	alive = false
 	
 func climb() ->void:
+	var current_ladder := _get_ladders_container()
+	if current_ladder == null:
+		climbing = false
+		return
 	var overlapping_objects =$Player.get_overlapping_areas()
 	var touching_ladder := false
 	for area in overlapping_objects:
-		if area.get_parent() == ladders:
+		if area.get_parent() == current_ladder:
 			touching_ladder = true
 			break
 	if touching_ladder != climbing:

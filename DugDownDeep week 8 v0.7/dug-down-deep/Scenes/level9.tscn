@@ -391,7 +391,6 @@ shape = SubResource("RectangleShape2D_xsvro")
 [node name="Moving Platforms" type="Node" parent="." unique_id=472979747]
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=940257758]
-visible = false
 color = Color(0.7019608, 0.61960787, 0.85882354, 1)
 energy = 1.73
 blend_mode = 1
