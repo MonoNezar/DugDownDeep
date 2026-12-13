@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://csniph8ywltuk" path="res://Scenes/Smart rock enemy.tscn" id="16_i6o2m"]
 [ext_resource type="PackedScene" uid="uid://dc4vqkmtpeuse" path="res://Scenes/bat_enemy.tscn" id="17_rq42s"]
 [ext_resource type="PackedScene" uid="uid://c83l67qkb7nnr" path="res://Scenes/minecart.tscn" id="18_jnpyt"]
+[ext_resource type="Texture2D" uid="uid://bvni774wh0nt8" path="res://Assets/Sprites/TileMap/Railroad.png" id="19_ox251"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_uhjrb"]
 tile_data = PackedInt32Array(0, 327680, 5, 65536, 327680, 6, 131072, 327680, 6, 1, 327680, 5, 65537, 327680, 6, 131073, 327680, 6, 2, 393216, 5, 65538, 393216, 6, 131074, 393216, 7)
@@ -237,7 +238,6 @@ tile_map_data = PackedByteArray("AADw//j/AAAPAAEAAADx//j/AAALAAEAAADy//j/AAALAAE
 tile_set = SubResource("TileSet_3wu4a")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1328055552]
-visible = false
 
 [node name="Start Guide arrow" type="Sprite2D" parent="Node2D" unique_id=1923216961]
 texture_filter = 1
@@ -525,10 +525,16 @@ position = Vector2(1417, 1786.0001)
 position = Vector2(1642.0001, 1686.0001)
 
 [node name="Bat enemy2" parent="Enemies" unique_id=1888281406 instance=ExtResource("17_rq42s")]
-position = Vector2(5390, 0)
+position = Vector2(5370, -137)
 
 [node name="Minecart" parent="Enemies" unique_id=298057292 instance=ExtResource("18_jnpyt")]
-position = Vector2(5304, 88)
+position = Vector2(5304, 63)
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=394014912]
+texture_filter = 1
+position = Vector2(5039, 96)
+scale = Vector2(14.041662, 3)
+texture = ExtResource("19_ox251")
 
 [node name="Enterance" type="Area2D" parent="." unique_id=268026648]
 position = Vector2(-708, 88)
