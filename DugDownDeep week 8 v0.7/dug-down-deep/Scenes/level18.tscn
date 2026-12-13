@@ -282,6 +282,7 @@ energy = 1.9
 blend_mode = 2
 
 [node name="Kill Blocks" type="Node2D" parent="." unique_id=1459731183]
+position = Vector2(1690, -425)
 
 [node name="Kill Block" parent="Kill Blocks" unique_id=1074583451 instance=ExtResource("7_3w0hd")]
 position = Vector2(97, 1920)

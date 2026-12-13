@@ -7,6 +7,7 @@ var direction = 1
 @onready var ray_cast_right: RayCast2D = $"RayCast2D Right"
 @onready var ray_cast_left: RayCast2D = $"RayCast2D Left"
 @onready var ray_cast_downwards: RayCast2D = $"RayCast2D Downwards"
+@export var enemy_id: String = ""
 
 var grounded: bool = false
 var alive: bool = true
@@ -15,8 +16,27 @@ signal player_died
 
 
 # Called when the node enters the scene tree for the first time.
+func _get_unique_id()-> String:
+	if not enemy_id.is_empty():
+		return enemy_id
+	var level_root: Node = self
+	var current: Node = get_parent()
+	while current != null:
+		if not current.scene_file_path.is_empty():
+			level_root = current
+			break
+		current = current.get_parent()
+	var rel_path := str(level_root.get_path_to(self))
+	return "%s::%s" % [level_root.scene_file_path, rel_path]
+
+
 func _ready() -> void:
-	pass # Replace with function body.
+	var id:= _get_unique_id()
+	print("Checking enemy ID: ", id, "defeated=", GameState.is_enemy_defeated(id))
+	if GameState.is_enemy_defeated(id):
+		queue_free()
+		return
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -50,6 +70,7 @@ func _on_body_entered(body: Node2D) -> void:
 		emit_signal("player_died", body)
 
 func die() -> void:
+	GameState.mark_enemy_defeated(_get_unique_id())
 	print("bat died")
 	alive = false
 	grounded = false
