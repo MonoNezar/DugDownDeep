@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://7efwho4x3y1g"]
+
+[ext_resource type="Texture2D" uid="uid://bsiyrkjh62u5v" path="res://Assets/Sprites/TileMap/Tilemap.png" id="1_xrb76"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsvro"]
+size = Vector2(32, 33.333336)
+
+[sub_resource type="Animation" id="Animation_xrb76"]
+resource_name = "Crush"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 2.5, 4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 100), Vector2(0, 100), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f1lxa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c34es"]
+_data = {
+&"Crush": SubResource("Animation_xrb76"),
+&"RESET": SubResource("Animation_f1lxa")
+}
+
+[node name="Crushing Stone" type="Node2D" unique_id=1207459358]
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1179854840]
+scale = Vector2(3, 3)
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" unique_id=1839242524]
+texture_filter = 1
+texture = ExtResource("1_xrb76")
+region_enabled = true
+region_rect = Rect2(16, 79, 32, 33)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1575218734]
+position = Vector2(-6.357829e-07, 0)
+shape = SubResource("RectangleShape2D_xsvro")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D" unique_id=499460128]
+libraries/ = SubResource("AnimationLibrary_c34es")
+autoplay = &"Crush"

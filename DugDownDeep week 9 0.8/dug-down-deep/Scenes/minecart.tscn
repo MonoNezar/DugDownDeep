@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://c83l67qkb7nnr"]
+
+[ext_resource type="Script" uid="uid://b8kjvkw4lrnlf" path="res://scripts/minecart.gd" id="1_7m7p7"]
+[ext_resource type="Texture2D" uid="uid://bt4h5c47pcgtb" path="res://Assets/Sprites/TileMap/Minecart animation.png" id="1_pvlj1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m7p7"]
+atlas = ExtResource("1_pvlj1")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvv2l"]
+atlas = ExtResource("1_pvlj1")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f7wy"]
+atlas = ExtResource("1_pvlj1")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ux0ll"]
+atlas = ExtResource("1_pvlj1")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsif7"]
+atlas = ExtResource("1_pvlj1")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cu8w2"]
+atlas = ExtResource("1_pvlj1")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsvro"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m7p7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvv2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f7wy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ux0ll")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsif7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cu8w2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f811i"]
+size = Vector2(48, 29)
+
+[node name="Minecart" type="Area2D" unique_id=298057292]
+texture_filter = 1
+scale = Vector2(3, 3)
+script = ExtResource("1_7m7p7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=633065325]
+sprite_frames = SubResource("SpriteFrames_xsvro")
+frame = 5
+frame_progress = 0.6095153
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1475652335]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_f811i")
+
+[node name="RayCast right" type="RayCast2D" parent="." unique_id=81724539]
+position = Vector2(0, 14)
+target_position = Vector2(24, 0)
+
+[node name="RayCast left" type="RayCast2D" parent="." unique_id=461250141]
+position = Vector2(0, 14)
+target_position = Vector2(-24, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

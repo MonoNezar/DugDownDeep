@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dc4vqkmtpeuse"]
+
+[ext_resource type="Script" uid="uid://0nm7iy5asld8" path="res://scripts/bat_enemy.gd" id="1_5m8x6"]
+[ext_resource type="Texture2D" uid="uid://mwfvvwvcukbw" path="res://Assets/Sprites/Bat enemy/Bat flying.png" id="1_nvv5w"]
+[ext_resource type="Texture2D" uid="uid://dg5bbrcsstgli" path="res://Assets/Sprites/Bat enemy/Bat hit.png" id="2_5m8x6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3fl8"]
+atlas = ExtResource("1_nvv5w")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4l2v1"]
+atlas = ExtResource("1_nvv5w")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ln340"]
+atlas = ExtResource("2_5m8x6")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pett3"]
+atlas = ExtResource("2_5m8x6")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsvro"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3fl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4l2v1")
+}],
+"loop": 1,
+"name": &"Flying",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ln340")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pett3")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_od7yb"]
+size = Vector2(36, 18)
+
+[node name="Bat enemy" type="Area2D" unique_id=1481113834]
+texture_filter = 1
+scale = Vector2(3, 3)
+script = ExtResource("1_5m8x6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1058426902]
+sprite_frames = SubResource("SpriteFrames_xsvro")
+animation = &"Hit"
+autoplay = "Flying"
+frame = 1
+frame_progress = 0.7678755
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1081282782]
+position = Vector2(-2, 1)
+scale = Vector2(0.75, 1)
+shape = SubResource("RectangleShape2D_od7yb")
+
+[node name="RayCast2D Right" type="RayCast2D" parent="." unique_id=2004128711]
+target_position = Vector2(11.666667, 0)
+
+[node name="RayCast2D Left" type="RayCast2D" parent="." unique_id=657566594]
+target_position = Vector2(-15.333334, 0)
+
+[node name="RayCast2D Downwards" type="RayCast2D" parent="." unique_id=114226511]
+target_position = Vector2(0, 16)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]
