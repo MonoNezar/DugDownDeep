@@ -12,14 +12,17 @@ var attacking = false
 @onready var attack_sound: AudioStreamPlayer2D = $"Attack sound"
 @onready var walking_sound: AudioStreamPlayer2D = $"Walking sound"
 
+@onready var health_timer: Timer = $"Health Timer"
+@onready var health_bar: Sprite2D = $HealthBar
 
+var knockback_velocity: Vector2= Vector2.ZERO
+var knockback_timer: float = 0.0
 
-
-
-var CLIMB_SPEED := 150.0
-var SPEED = 300.0
 const JUMP_VELOCITY = -900.0
 const LADDER_JUMP_COOLDOWN := 0.15
+var CLIMB_SPEED := 150.0
+var SPEED = 300.0
+
 var alive = true
 var can_move = true
 var climbing = false
@@ -43,6 +46,7 @@ func _get_enemies_container()-> Node2D:
 
 
 func _ready() -> void:
+	health_bar.hide()
 	if Variables.player_re_entered:
 		position.x = spawn_point_indicator.position.x - 100
 		position.y = spawn_point_indicator.position.y
@@ -57,7 +61,11 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 
 	if !alive:
+		velocity.y += get_gravity().y * delta
+		move_and_slide()
 		_update_walking_sound()
+		return
+	if _apply_knockback(delta):
 		return
 
 	if ladder_jump_timer > 0.0:
@@ -67,26 +75,28 @@ func _physics_process(delta: float) -> void:
 		climb()
 		
 	if climbing:
+		
 			if can_move:
 				
 				if Input.is_action_just_pressed("Jump off"):
 					climbing = false
 					ladder_jump_timer = LADDER_JUMP_COOLDOWN
 					velocity.y = JUMP_VELOCITY
-					animated_sprite_2d.play("Jump")
 					move_and_slide()
+					if not attacking:
+						animated_sprite_2d.play("Jump")
 					return
 				
 				var v_dir := Input.get_axis("Move up", "Move down")
 				var h_dir := Input.get_axis("Backward", "Forward")
 				velocity.y = v_dir * CLIMB_SPEED
 				velocity.x = h_dir * (SPEED * 0.5)
-				if abs(velocity.y) > 1.0 or abs(velocity.x) > 1.0:
+				if abs(velocity.y) > 1.0 and not attacking or abs(velocity.x) > 1.0 and not attacking:
 					animated_sprite_2d.animation = "Climb"
-				else:
+				elif not attacking:
 					animated_sprite_2d.animation = "Climb"
 					animated_sprite_2d.pause()
-				if abs(velocity.y) > 1.0 or abs(velocity.x) > 1.0:
+				if abs(velocity.y) > 1.0 and not attacking or abs(velocity.x) > 1.0 and not attacking:
 					animated_sprite_2d.play("Climb")
 				if h_dir > 0.0:
 					animated_sprite_2d.flip_h = false
@@ -102,12 +112,13 @@ func _physics_process(delta: float) -> void:
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-		animated_sprite_2d.animation ="Jump"
+		if not attacking:
+			animated_sprite_2d.animation ="Jump"
 		
 
-	if velocity.x > 1 or velocity.x < -1 :
+	if velocity.x > 1 and not attacking or velocity.x < -1 and not attacking:
 		animated_sprite_2d.animation ="Run"
-	else :
+	elif not attacking :
 		animated_sprite_2d.animation ="Idle"
 	
 	# Add the gravity.
@@ -155,9 +166,16 @@ func _physics_process(delta: float) -> void:
 					right_hit_box.disabled = true
 					left_hit_box.disabled = false
 					up_hit_box.disabled = true
-func die() -> void:
+func die(source_pos: Vector2 = Vector2.ZERO) -> void:
 	animated_sprite_2d.animation = "Hit"
-	alive = false
+	health_bar.show()
+	health_timer.start()
+	Variables.Player_Health -= 25
+	health_bar.scale.x -= 0.0375
+	_knock_back(1000.0, -240.0, 0.22, source_pos)
+	print(Variables.Player_Health)
+	if Variables.Player_Health <= 0:
+		alive = false
 	walking_sound.stop()
 
 func _update_walking_sound()-> void:
@@ -192,6 +210,7 @@ func climb() ->void:
 	if touching_ladder != climbing:
 		climbing = touching_ladder
 		if climbing:
+			walking_sound.stop()
 			print("climbing")
 		else:
 			print("not climbing")
@@ -222,8 +241,36 @@ func attack()-> void:
 	attack_timer.start()
 	attack_sound.play()
 	
+func _knock_back(_Knockback_x: float, _Knockback_y: float, _knocktime: float, source_pos: Vector2 = Vector2.ZERO )-> void:
+	var push_dir := -1.0
+	if source_pos != Vector2.ZERO:
+		push_dir = -1.0 if source_pos.x > global_position.x else 1.0
+	else:
+		push_dir = -1.0 if not animated_sprite_2d.flip_h else 1.0
+	knockback_velocity = Vector2(push_dir *  abs(_Knockback_x), _Knockback_y)
+	knockback_timer = _knocktime
+	climbing = false
+
+func _apply_knockback(delta:float) ->bool:
+	if knockback_timer <= 0.0:
+		return false
+	knockback_timer -= delta
+	knockback_velocity.x = move_toward(knockback_velocity.x, 0.0, 1400*delta)
+	knockback_velocity.y = get_gravity().y * delta
+	
+	var step := Vector2(knockback_velocity.x * delta, 0.0)
+	if test_move(global_transform, step):
+		knockback_velocity.x = 0.0
+	velocity = knockback_velocity
+	move_and_slide()
+	_update_walking_sound()
+	return true
 
 
 func _on_attack_timer_timeout() -> void:
 	attacking = false
 	pickaxe_sprite.animation = "Idle"
+
+
+func _on_health_timer_timeout() -> void:
+	health_bar.hide()

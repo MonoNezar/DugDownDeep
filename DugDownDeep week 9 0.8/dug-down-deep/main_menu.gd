@@ -101,3 +101,23 @@ func _on_level_18_pressed() -> void:
 func _on_level_19_pressed() -> void:
 	Variables.level = 19
 	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+
+
+
+
+func _on_speedrun_toggle_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Variables.Speedrun_mode = true
+		print("speedrunning")
+	elif not toggled_on:
+		Variables.Speedrun_mode = false
+		print("Not speedrunning")
+
+
+func _on_hardmode_toggle_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Variables.Hardmode = true
+		print("Hardmode")
+	elif not toggled_on:
+		Variables.Hardmode = false
+		print("Not hardmode")

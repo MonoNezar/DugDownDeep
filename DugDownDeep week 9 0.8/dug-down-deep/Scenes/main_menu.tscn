@@ -22,8 +22,6 @@ expand_margin_right = 15.0
 expand_margin_bottom = 15.0
 shadow_size = 5
 
-[sub_resource type="FontVariation" id="FontVariation_f811i"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xsvro"]
 bg_color = Color(0.6979105, 0.43175343, 0.34575158, 1)
 corner_radius_top_left = 10
@@ -31,6 +29,38 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opfnp"]
+bg_color = Color(0.6979105, 0.43175343, 0.34575158, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cp0ys"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yhxw7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f811i"]
 bg_color = Color(0.69803923, 0.43137255, 0.34509805, 1)
@@ -67,6 +97,7 @@ mouse_behavior_recursive = 2
 script = ExtResource("1_28flt")
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=889495490]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -105,9 +136,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -217.0
-offset_top = 5.0
+offset_top = -44.0
 offset_right = 217.0
-offset_bottom = 92.0
+offset_bottom = 225.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
@@ -118,7 +149,7 @@ theme_override_constants/separation = 25
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 6.41
-theme_override_fonts/font = SubResource("FontVariation_f811i")
+theme_override_fonts/font = ExtResource("4_ce3w2")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_xsvro")
 text = "Start Game"
@@ -127,10 +158,34 @@ text = "Start Game"
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 6.41
-theme_override_fonts/font = SubResource("FontVariation_f811i")
+theme_override_fonts/font = ExtResource("4_ce3w2")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_xsvro")
 text = "Quit Game"
+
+[node name="Speedrun toggle" type="CheckButton" parent="VBoxContainer" unique_id=173046741]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("4_ce3w2")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_opfnp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xsvro")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cp0ys")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_yhxw7")
+text = "Speedrun mode"
+alignment = 1
+
+[node name="Hardmode toggle" type="CheckButton" parent="VBoxContainer" unique_id=1435833416]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("4_ce3w2")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_opfnp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xsvro")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cp0ys")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_yhxw7")
+text = "Hard mode"
+alignment = 1
 
 [node name="Panel" type="Panel" parent="." unique_id=344151462]
 layout_mode = 0
@@ -403,6 +458,8 @@ texture = ExtResource("5_n45e2")
 
 [connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_Start_pressed"]
 [connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_Quit_pressed"]
+[connection signal="toggled" from="VBoxContainer/Speedrun toggle" to="." method="_on_speedrun_toggle_toggled"]
+[connection signal="toggled" from="VBoxContainer/Hardmode toggle" to="." method="_on_hardmode_toggle_toggled"]
 [connection signal="pressed" from="Node2D/Level 1 Button" to="." method="_on_level_1_button_pressed"]
 [connection signal="pressed" from="Node2D/Level 2" to="." method="_on_level_2_pressed"]
 [connection signal="pressed" from="Node2D/Level 3" to="." method="_on_level_3_pressed"]

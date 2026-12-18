@@ -1,5 +1,6 @@
 extends Area2D
 
+@onready var hit_sound: AudioStreamPlayer2D = $"Hit  sound"
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @export var enemy_id: String = ""
@@ -44,10 +45,12 @@ func _on_timer_timeout() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	var source_pos: Vector2 = global_position
 	if body.name == "Player" and body.alive :
-		emit_signal("player_died", body)
-		
+		emit_signal("player_died", body, source_pos)
+
 func die() -> void:
+	hit_sound.play()
 	GameState.mark_enemy_defeated(_get_unique_id())
 	print("rock died")
 	collision_shape_2d.disabled = true

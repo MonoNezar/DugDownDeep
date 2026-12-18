@@ -18,28 +18,30 @@ var death_count: int = 0
 var runtime: float
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
-	
-	
+
+
+
 	var is_mobile: bool = DisplayServer.is_touchscreen_available()
 	if is_mobile:
 		control_node.show()
 		print("YOU ARE IN MOBILE")
-	else: 
+	else:
 		control_node.hide()
 		print("You are not in mobile")
-	
+
 	fade.modulate.a =1.0
 	current_level = get_node("Level")
 	await _load_level(Variables.level, true, false, false)
-	
-	
-	
-	
+
+
+
+
 
 
 func _load_level(level_number: int, first_load: bool, reset_score: bool, re_entering: bool) -> void:
-	if not first_load:
+	if not first_load and Variables.Speedrun_mode:
+		await _fade(0.0)
+	if not first_load and not Variables.Speedrun_mode:
 		await _fade(1.0)
 	if reset_score:
 		score = 0
@@ -61,7 +63,7 @@ func _setup_level(level_root: Node) -> void:
 	var exit =level_root.get_node_or_null("Exit")
 	if exit:
 		exit.body_entered.connect(_on_exit_body_entered)
-	
+
 	var enterance = level_root.get_node_or_null("Enterance")
 	if enterance:
 		enterance.body_entered.connect(_on_enterance_body_entered)
@@ -69,7 +71,7 @@ func _setup_level(level_root: Node) -> void:
 	if golds:
 		for gold in golds.get_children():
 			gold.collected.connect(increase_score)
-	
+
 	var enemies = level_root.get_node_or_null("Enemies")
 	if enemies:
 		for enemy in enemies.get_children():
@@ -83,7 +85,7 @@ func _setup_level(level_root: Node) -> void:
 
 func _on_exit_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
-		print("level",level) 
+		print("level",level)
 		level += 1
 		Variables.player_re_entered = false
 		body.can_move = false
@@ -96,17 +98,15 @@ func _on_enterance_body_entered(body: Node2D)-> void:
 		body.can_move = false
 		await _load_level(level, false, false, true)
 
-func _on_player_died(body):
-	body.die()
-	print("Player died")
+func _on_player_died(body, source_pos):
+	body.die(source_pos)
 	death_count += 1
-	Variables.Rocks_killed -= Variables.Rocks_killed_in_level
 	score_label.text = "Gold: %s" % score
 	death_count_label.text = "Death-Counter: %s" % death_count
-	
-	runtime = runtime
-	await _load_level(level, false, false, false)
-	
+	if Variables.Player_Health <= 0:
+		await _load_level(level, false, false, false)
+		Variables.Player_Health = 100
+
 
 func increase_score() -> void:
 	score += 1
@@ -116,14 +116,18 @@ func increase_score() -> void:
 
 func _fade(to_alpha: float) -> void:
 	var tween := create_tween()
-	tween.tween_property(fade,"modulate:a", to_alpha, 1.5)
+	if Variables.Speedrun_mode:
+		tween.tween_property(fade,"modulate:a", to_alpha, 0.0)
+	if not Variables.Speedrun_mode:
+		tween.tween_property(fade,"modulate:a", to_alpha, 1.0)
+
 	await tween.finished
 
 
 func _on_timer_timeout() -> void:
-	
+
 	runtime += 0.1
-	timer_label.text = "RunTime: 
+	timer_label.text = "RunTime:
 %s Seconds" %snapped(runtime,0.1)
 
 func _mobile_controls()-> void:

@@ -407,10 +407,17 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsvro"]
-size = Vector2(21.111116, 60.505054)
+size = Vector2(21.111116, 90.858604)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f811i"]
 size = Vector2(142.42422, 20)
+
+[sub_resource type="Gradient" id="Gradient_f811i"]
+offsets = PackedFloat32Array(0.556338)
+colors = PackedColorArray(0.8204859, 0.24589914, 0.20639497, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xsvro"]
+gradient = SubResource("Gradient_f811i")
 
 [node name="Player" type="CharacterBody2D" unique_id=145208323]
 texture_filter = 1
@@ -430,7 +437,7 @@ shape = SubResource("RectangleShape2D_nn08x")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2143679597]
 position = Vector2(0.6666667, 0)
 sprite_frames = SubResource("SpriteFrames_xsvro")
-animation = &"Attack"
+animation = &"Idle"
 autoplay = "Idle"
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1418699481]
@@ -445,19 +452,19 @@ scale = Vector2(0.33, 0.33)
 [node name="PickaxeSprite" type="AnimatedSprite2D" parent="Pickaxe" unique_id=1623633692]
 position = Vector2(0, -13.131312)
 sprite_frames = SubResource("SpriteFrames_f811i")
-animation = &"Attacking"
+animation = &"Idle"
 autoplay = "Idle"
-frame_progress = 0.6976783
+frame_progress = 0.6442314
 
 [node name="Right Hit box" type="CollisionShape2D" parent="Pickaxe" unique_id=1137173572]
 visible = false
-position = Vector2(47.02019, 18.18182)
-scale = Vector2(2, 0.99999976)
+position = Vector2(47.02019, 3.0050495)
+scale = Vector2(1.9999999, 0.9999997)
 shape = SubResource("RectangleShape2D_xsvro")
 
 [node name="Left Hit box" type="CollisionShape2D" parent="Pickaxe" unique_id=1882088725]
 visible = false
-position = Vector2(-47.47475, 18.181816)
+position = Vector2(-47.47475, 3.030304)
 scale = Vector2(2, 0.99999976)
 shape = SubResource("RectangleShape2D_xsvro")
 
@@ -468,6 +475,7 @@ scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_f811i")
 
 [node name="AttackTimer" type="Timer" parent="Pickaxe" unique_id=91424377]
+wait_time = 0.6
 
 [node name="Jump sound" type="AudioStreamPlayer2D" parent="." unique_id=1218754997]
 stream = ExtResource("9_megsn")
@@ -485,5 +493,14 @@ panning_strength = 8.8
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1777300157]
 current = true
 
+[node name="HealthBar" type="Sprite2D" parent="." unique_id=2051158624]
+position = Vector2(0, -20.3225)
+scale = Vector2(0.15, 3.355)
+texture = SubResource("GradientTexture1D_xsvro")
+
+[node name="Health Timer" type="Timer" parent="." unique_id=945389512]
+wait_time = 3.0
+
 [connection signal="area_entered" from="Pickaxe" to="." method="_on_pickaxe_area_entered"]
 [connection signal="timeout" from="Pickaxe/AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="Health Timer" to="." method="_on_health_timer_timeout"]
