@@ -8,7 +8,7 @@ var level: int = Variables.level
 @onready var Player: CharacterBody2D = $Level/Player
 @onready var EXIT: Area2D = $Level/Exit
 
-@export var level_numbers: Array[int] = [ 0002,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+@export var level_numbers: Array[int] = [ 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
 var Levels_with_lootchest: Array[int] = []
 
 

@@ -440,7 +440,7 @@ position = Vector2(175, 269)
 position = Vector2(1193, 120)
 
 [node name="LootChest" parent="." unique_id=1974770730 instance=ExtResource("7_2a60c")]
-position = Vector2(1372, 660)
+position = Vector2(1372, 661)
 
 [node name="Player" parent="." unique_id=145208323 instance=ExtResource("2_k5f4k")]
 position = Vector2(101, 629)
