@@ -8,7 +8,7 @@ var level: int = Variables.level
 @onready var Player: CharacterBody2D = $Level/Player
 @onready var EXIT: Area2D = $Level/Exit
 
-@export var level_numbers: Array[int] = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20]
+@export var level_numbers: Array[int] = [ 0002,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
 var Levels_with_lootchest: Array[int] = []
 
 
@@ -23,7 +23,13 @@ func _ready() -> void:
 	pool.shuffle()
 	var count := mini(4, pool.size())
 	Levels_with_lootchest = pool.slice(0, count)
+	Levels_with_lootchest.append(1)
 	print(Levels_with_lootchest)
+	for child in get_children():
+		if _looks_like_level(child):
+			apply_level_rules(child, Variables.level)
+	
+	
 	var is_mobile: bool = DisplayServer.is_touchscreen_available()
 	if is_mobile:
 		control_node.show()
@@ -51,13 +57,22 @@ func _load_level(level_number: int, first_load: bool, reset_score: bool, re_ente
 		score_label.text = "SCORE: 0"
 	if re_entering:
 		Variables.player_re_entered = true
-	if current_level:
+	if current_level != null and is_instance_valid(current_level):
 		current_level.queue_free()
+		current_level = null
 
 	var level_path = "res://Scenes/level%s.tscn" %level_number
-	current_level = load(level_path).instantiate()
-	add_child(current_level)
-	current_level.name = "LevelRoot"
+	var packed := load(level_path) as PackedScene
+	if packed == null:
+		push_error("Failed to load level"+ level_path)
+		return
+	var level_instance := packed.instantiate()
+	level_instance.name = "LevelRoot"
+	add_child(level_instance)
+	current_level = level_instance
+	
+	apply_level_rules(current_level, level_number)
+	
 	_setup_level(current_level)
 	await _fade(0.0)
 
@@ -84,7 +99,18 @@ func _setup_level(level_root: Node) -> void:
 		for kill_block in kill_blocks.get_children():
 			kill_block.player_died.connect(_on_player_died)
 
+func apply_level_rules(level_node: Node, level_number: int)-> void:
+	var target :=  level_node.find_child("LootChest", true, false)
+	if target == null:
+		return
+	if level_number in Levels_with_lootchest:
+		if target is Area2D:
+			target.show()
+	else:
+			target.queue_free()
 
+func _looks_like_level(node:Node)-> bool:
+	return node.is_in_group("level") or node.name.begins_with("Level")
 
 func _on_exit_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
