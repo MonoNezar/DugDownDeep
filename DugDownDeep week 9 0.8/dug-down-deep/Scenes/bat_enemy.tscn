@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://0nm7iy5asld8" path="res://scripts/bat_enemy.gd" id="1_5m8x6"]
 [ext_resource type="Texture2D" uid="uid://mwfvvwvcukbw" path="res://Assets/Sprites/Bat enemy/Bat flying.png" id="1_nvv5w"]
 [ext_resource type="Texture2D" uid="uid://dg5bbrcsstgli" path="res://Assets/Sprites/Bat enemy/Bat hit.png" id="2_5m8x6"]
+[ext_resource type="AudioStream" uid="uid://b78b0bed3nyrm" path="res://Assets/Sound effects/hit_muffled_2.wav" id="4_c3fl8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c3fl8"]
 atlas = ExtResource("1_nvv5w")
@@ -73,6 +74,10 @@ target_position = Vector2(-15.333334, 0)
 
 [node name="RayCast2D Downwards" type="RayCast2D" parent="." unique_id=114226511]
 target_position = Vector2(0, 16)
+
+[node name="Hit  sound" type="AudioStreamPlayer2D" parent="." unique_id=380390374]
+stream = ExtResource("4_c3fl8")
+volume_db = -10.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]

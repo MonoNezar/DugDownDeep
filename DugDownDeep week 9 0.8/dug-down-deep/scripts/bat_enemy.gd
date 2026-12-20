@@ -8,6 +8,7 @@ var direction = 1
 @onready var ray_cast_left: RayCast2D = $"RayCast2D Left"
 @onready var ray_cast_downwards: RayCast2D = $"RayCast2D Downwards"
 @export var enemy_id: String = ""
+@onready var hit_sound: AudioStreamPlayer2D = $"Hit  sound"
 
 var grounded: bool = false
 var alive: bool = true
@@ -66,10 +67,12 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	var source_pos: Vector2 = global_position
 	if body.name == "Player" and body.alive :
-		emit_signal("player_died", body)
+		emit_signal("player_died", body, source_pos)
 
 func die() -> void:
+	hit_sound.play()
 	GameState.mark_enemy_defeated(_get_unique_id())
 	print("bat died")
 	alive = false

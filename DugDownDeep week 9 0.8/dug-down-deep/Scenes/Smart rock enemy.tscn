@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cdboa52piyi60" path="res://scripts/smart_rock_enemy.gd" id="1_x2m3j"]
 [ext_resource type="Texture2D" uid="uid://dbf4dguvd5m8m" path="res://Assets/Sprites/Rock enemy/Rock Hit animation.png" id="2_io8ds"]
 [ext_resource type="Texture2D" uid="uid://c76730dk524g1" path="res://Assets/Sprites/Rock enemy/Movement.png" id="3_boy3k"]
+[ext_resource type="AudioStream" uid="uid://b78b0bed3nyrm" path="res://Assets/Sound effects/hit_muffled_2.wav" id="4_io8ds"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nk50d"]
 atlas = ExtResource("2_io8ds")
@@ -216,6 +217,10 @@ target_position = Vector2(15, 0)
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=373523642]
 target_position = Vector2(-13, 0)
+
+[node name="Hit  sound" type="AudioStreamPlayer2D" parent="." unique_id=1503584402]
+stream = ExtResource("4_io8ds")
+volume_db = -10.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]

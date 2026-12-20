@@ -172,7 +172,7 @@ func die(source_pos: Vector2 = Vector2.ZERO) -> void:
 	health_timer.start()
 	Variables.Player_Health -= 25
 	health_bar.scale.x -= 0.0375
-	_knock_back(1000.0, -240.0, 0.22, source_pos)
+	_knock_back(380.0, -240.0, 0.22, source_pos)
 	print(Variables.Player_Health)
 	if Variables.Player_Health <= 0:
 		alive = false

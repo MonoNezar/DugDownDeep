@@ -8,8 +8,8 @@ var level: int = Variables.level
 @onready var Player: CharacterBody2D = $Level/Player
 @onready var EXIT: Area2D = $Level/Exit
 
-
-
+@export var level_numbers: Array[int] = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20]
+var Levels_with_lootchest: Array[int] = []
 
 
 var score: int = 0
@@ -18,9 +18,12 @@ var death_count: int = 0
 var runtime: float
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-
-
-
+	randomize()
+	var pool := level_numbers.duplicate()
+	pool.shuffle()
+	var count := mini(4, pool.size())
+	Levels_with_lootchest = pool.slice(0, count)
+	print(Levels_with_lootchest)
 	var is_mobile: bool = DisplayServer.is_touchscreen_available()
 	if is_mobile:
 		control_node.show()
@@ -89,7 +92,7 @@ func _on_exit_body_entered(body: Node2D) -> void:
 		level += 1
 		Variables.player_re_entered = false
 		body.can_move = false
-		await _load_level(level, false, false, false)
+		await _load_level(level, false, true, false)
 
 func _on_enterance_body_entered(body: Node2D)-> void:
 	if body.name == "Player":
@@ -103,6 +106,8 @@ func _on_player_died(body, source_pos):
 	death_count += 1
 	score_label.text = "Gold: %s" % score
 	death_count_label.text = "Death-Counter: %s" % death_count
+	if Variables.Hardmode:
+		await _load_level(level, false, false, false)
 	if Variables.Player_Health <= 0:
 		await _load_level(level, false, false, false)
 		Variables.Player_Health = 100

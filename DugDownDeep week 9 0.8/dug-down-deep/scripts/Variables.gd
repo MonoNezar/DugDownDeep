@@ -8,3 +8,4 @@ var unlock_pickaxe: bool = true
 var player_re_entered: bool = false
 var Speedrun_mode: bool = false
 var Hardmode: bool = false
+var Lootchests: Dictionary = {"testingbgg":12}

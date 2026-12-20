@@ -5,6 +5,7 @@ extends Area2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @export var enemy_id: String = ""
 
+
 const	SPEED = 100.0
 var direction = -1
 var alive: bool = true
