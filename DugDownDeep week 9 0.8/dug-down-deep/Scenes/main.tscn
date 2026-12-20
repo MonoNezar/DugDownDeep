@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bds778c0tjsre" path="res://Scenes/level1.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://ch6wstjvq8n37" path="res://Scenes/touch_controls.tscn" id="3_8gbba"]
 [ext_resource type="FontFile" uid="uid://b0qsp0ssmwtar" path="res://Assets/Fonts/C&C Red Alert [INET].ttf" id="3_jjvhh"]
-[ext_resource type="Script" uid="uid://cyvxk4sarabiv" path="res://scripts/crate_spinner.gd" id="5_kry3j"]
+[ext_resource type="PackedScene" uid="uid://cym36jeoj43g8" path="res://Scenes/loot_ui.tscn" id="5_kry3j"]
 
 [sub_resource type="Environment" id="Environment_xsvro"]
 background_mode = 3
@@ -140,33 +140,6 @@ offset_bottom = 40.0
 
 [node name="Touch Controls" parent="Control" unique_id=1045931138 instance=ExtResource("3_8gbba")]
 
-[node name="LootUI" type="CanvasLayer" parent="." unique_id=548175488]
-
-[node name="Control" type="Control" parent="LootUI" unique_id=144757966]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("5_kry3j")
-
-[node name="ViewportMask" type="Control" parent="LootUI/Control" unique_id=12990770]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Strip" type="HBoxContainer" parent="LootUI/Control/ViewportMask" unique_id=6529117]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="CenterMarker" type="ColorRect" parent="LootUI/Control" unique_id=321237404]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="SpinButton" type="Button" parent="LootUI/Control" unique_id=1751348308]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="LootUI" parent="." unique_id=276220568 instance=ExtResource("5_kry3j")]
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
