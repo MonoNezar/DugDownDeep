@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ba171bumyh1de"]
 
 [ext_resource type="Texture2D" uid="uid://d0mebti6pa7q5" path="res://Assets/Sprites/TileMap/Wooden Chest.png" id="1_v2fo2"]
+[ext_resource type="Script" uid="uid://dwpws5sitj8gc" path="res://scripts/loot_chest.gd" id="1_xeabn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsvro"]
 size = Vector2(28, 22)
@@ -8,9 +9,13 @@ size = Vector2(28, 22)
 [node name="LootChest" type="Area2D" unique_id=1974770730]
 texture_filter = 1
 scale = Vector2(3, 3)
+script = ExtResource("1_xeabn")
+chest_id = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=286561684]
 texture = ExtResource("1_v2fo2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1687551702]
 shape = SubResource("RectangleShape2D_xsvro")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

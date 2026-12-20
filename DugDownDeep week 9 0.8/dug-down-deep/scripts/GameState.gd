@@ -3,7 +3,7 @@ extends Node
 
 var defeated_enemies: Dictionary = {}
 var collected_golds: Dictionary = {}
-
+var opened_chests: Dictionary = {}
 func mark_enemy_defeated(enemy_id: String)-> void:
 	if enemy_id.is_empty():
 		return
@@ -22,3 +22,10 @@ func mark_gold_collected(gold_id: String)-> void:
 
 func is_gold_collected(gold_id: String)-> bool:
 	return collected_golds.get(gold_id, false)
+
+func mark_chest_opened(chest_id:String)-> void:
+	if chest_id.is_empty():
+		return
+	opened_chests[chest_id] = true
+func is_chest_opened(chest_id:String)-> bool:
+	return opened_chests.get(chest_id, false)
