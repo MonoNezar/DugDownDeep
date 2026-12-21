@@ -25,7 +25,7 @@ func _get_unique_id()-> String:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player" and not opened:
-		emit_signal("OpenLootscreen")
+		emit_signal("OpenLootscreen", body)
 		print("You opened chest")
 		opened = true
 		GameState.mark_chest_opened(_get_unique_id())

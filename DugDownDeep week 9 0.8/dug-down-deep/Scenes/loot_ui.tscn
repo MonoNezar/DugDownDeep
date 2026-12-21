@@ -58,6 +58,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="SpinButton" type="Button" parent="Control" unique_id=670107648]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -71,5 +72,7 @@ offset_bottom = 239.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_i1o5c")
+
+[node name="TickSound" type="AudioStreamPlayer" parent="Control" unique_id=1580787692]
 
 [connection signal="pressed" from="Control/SpinButton" to="Control" method="start_spin"]

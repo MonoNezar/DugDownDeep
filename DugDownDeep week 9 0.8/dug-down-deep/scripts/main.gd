@@ -7,11 +7,12 @@ var level: int = Variables.level
 @onready var control_node: CanvasLayer = $"Control/Touch Controls"
 @onready var Player: CharacterBody2D = $Level/Player
 @onready var EXIT: Area2D = $Level/Exit
+@onready var loot_ui: CanvasLayer = $LootUI
 
 @export var level_numbers: Array[int] = [ 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
 var Levels_with_lootchest: Array[int] = []
-
-
+@onready var crate_spinner: Control = $LootUI/Control
+var _active_player: CharacterBody2D = null
 var score: int = 0
 var current_level: Node = null
 var death_count: int = 0
@@ -41,8 +42,9 @@ func _ready() -> void:
 	fade.modulate.a =1.0
 	current_level = get_node("Level")
 	await _load_level(Variables.level, true, false, false)
-
-
+	if crate_spinner and crate_spinner.has_signal("LootChest_finished"):
+		if not crate_spinner.LootChest_finished.is_connected(_on_loot_chest_finished):
+			crate_spinner.LootChest_finished.connect(_on_loot_chest_finished)
 
 
 
@@ -98,7 +100,10 @@ func _setup_level(level_root: Node) -> void:
 	if kill_blocks:
 		for kill_block in kill_blocks.get_children():
 			kill_block.player_died.connect(_on_player_died)
-
+	var loot_chest = level_root.get_node_or_null("LootChest")
+	if loot_chest and loot_chest.has_signal("OpenLootscreen"):
+		if not loot_chest.OpenLootscreen.is_connected(open_loot_chest):
+			loot_chest.OpenLootscreen.connect(open_loot_chest)
 func apply_level_rules(level_node: Node, level_number: int)-> void:
 	var target :=  level_node.find_child("LootChest", true, false)
 	if target == null:
@@ -138,7 +143,34 @@ func _on_player_died(body, source_pos):
 		await _load_level(level, false, false, false)
 		Variables.Player_Health = 100
 
+func open_loot_chest(player: CharacterBody2D)-> void:
+	if loot_ui == null or crate_spinner == null:
+		return
+	_active_player = player
+	_active_player.can_move = false
+	loot_ui.show()
+	crate_spinner.show()
+	crate_spinner.start_spin()
+	if crate_spinner.has_method("start_spin"):
+		crate_spinner.start_spin()
+	
 
+func _on_loot_chest_finished(reward: Dictionary) -> void:
+	var reward_name = str(reward.get("name", ""))
+	match  reward_name:
+		"Speed": Variables.Rocks_killed_in_level += 5
+		"Jump": Variables.Rocks_killed += 5
+		"Health": Variables.Player_Health += 100
+		_:
+				if reward_name.is_valid_int():
+					score += int(reward_name)
+					score_label.text = "Gold: %s" % score
+	if _active_player != null and is_instance_valid(_active_player):
+		_active_player.can_move = true
+		_active_player = null
+		await get_tree().create_timer(0.8).timeout
+		if loot_ui != null:
+			loot_ui.hide()
 func increase_score() -> void:
 	score += 1
 	print(score)

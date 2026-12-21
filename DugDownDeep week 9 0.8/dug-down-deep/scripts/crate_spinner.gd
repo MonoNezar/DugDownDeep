@@ -1,5 +1,5 @@
 extends Control
-
+signal LootChest_finished(reward: Dictionary)
 @export var card_width: float = 140
 @export var card_spacing: float = 8.0
 @export var total_card: int = 50
@@ -8,6 +8,12 @@ extends Control
 
 @onready var mask: Control = $ViewportMask
 @onready var strip: HBoxContainer = $ViewportMask/Strip
+@onready var tick_sound: AudioStreamPlayer = $TickSound
+
+@export var min_tick_pitch: float = 0.85
+@export var max_tick_pitch: float = 1.15
+
+var _prev_strip_x: float = 0.0
 
 var loot_pool: Array[Dictionary] = [
 	{"name": "Speed", "rarity": Color("#4b69ff"), "weight": 65 },
@@ -34,6 +40,10 @@ var _spinning: bool = false
 func _ready() -> void:
 	mask.clip_contents = true
 	strip.add_theme_constant_override("seperation", int(card_spacing))
+	hide()
+	var spin_button := get_node_or_null("SpinButton") as Button
+	if spin_button and not spin_button.pressed.is_connected(start_spin):
+		spin_button.pressed.connect(start_spin)
 	_style_spin_button()
 	_style_center_marker()
 
@@ -55,6 +65,7 @@ func start_spin() -> void:
 	var target_x := mask_center - winner_center + jitter
 	
 	strip.position.x = mask_center - (card_width * 0.5)
+	_prev_strip_x = strip.position.x
 	var tween := create_tween()
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_QUINT)
@@ -66,15 +77,25 @@ func _process(_delta: float) -> void:
 	if not _spinning:
 		return
 	var slot_pitch := card_width + card_spacing
-	var center_offset := (mask.size.x * 0.5) - strip. position.x
+	var mask_center_x := mask.size.x * 0.5
+	var center_offset := mask_center_x - strip. position.x
 	var current_slot := int(floor(center_offset / slot_pitch))
+	
+	var speed_px_per_sec := absf(strip.position.x - _prev_strip_x) / maxf(_delta, 0.0001)
+	_prev_strip_x = strip.position.x
+	
 	if current_slot != _last_tick_slot and current_slot >= 0:
 		_last_tick_slot = current_slot
+		if tick_sound != null and tick_sound.stream != null :
+			var speed_ratio := clampf(speed_px_per_sec / 1800.0, 0.0, 1.0)
+			tick_sound.pitch_scale = lerpf(min_tick_pitch, max_tick_pitch, speed_ratio) * randf_range( 0.97,1.03)
+			tick_sound.play()
 func _on_spin_finished(winner: Dictionary)-> void:
 	_spinning = false
 	var actual := _get_card_under_marker()
 	var reward := actual if not actual.is_empty() else winner
 	print("won: " ,reward.get("name", "Unknown"))
+	LootChest_finished.emit(winner)
 
 
 func _populate_strip(winner: Dictionary)-> void:
