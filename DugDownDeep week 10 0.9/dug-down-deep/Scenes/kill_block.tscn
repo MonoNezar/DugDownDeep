@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bujv5rlewhg2n"]
+
+[ext_resource type="Script" uid="uid://n4ey18thieco" path="res://scripts/kill_block.gd" id="1_k8orb"]
+[ext_resource type="Texture2D" uid="uid://crynyj5cwod6f" path="res://Assets/Sprites/TileMap/Spike.png" id="2_k8orb"]
+
+[node name="Kill Block" type="Node2D" unique_id=1074583451]
+script = ExtResource("1_k8orb")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1701364203]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=556318260]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_k8orb")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=877460140]
+polygon = PackedVector2Array(0, -15, -46, 47, 48, 47)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
